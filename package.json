@@ -12,6 +12,6 @@
     "firebase": "^10.13.0"
   },
   "devDependencies": {
-    "vite": "^5.4.0"
+    "vite": "^6.0.0"
   }
 }
