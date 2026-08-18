@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GroupEats · IIITM Gwalior</title>
+  <meta name="description" content="Join the Udupi Kitchen group order at IIITM Gwalior and unlock free delivery." />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <div class="brand-text">
+          <b>GroupEats</b>
+          <span>IIITM GWALIOR</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost" id="myOrdersBtn" style="padding:8px 14px;font-size:13px;">My Orders</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <div id="restaurantState">
+      <div class="skeleton" style="height:220px;margin-top:20px;"></div>
+    </div>
+
+    <div id="ordersSection" style="display:none;">
+      <h2 class="section-title">Orders by Hostel</h2>
+      <div class="card">
+        <div class="hostel-list" id="hostelList"></div>
+      </div>
+
+      <div class="fab-join">
+        <button class="btn btn-primary btn-block" id="joinBtn" style="font-size:17px;padding:18px;">
+          JOIN GROUP ORDER
+        </button>
+      </div>
+    </div>
+
+    <div id="emptyState" style="display:none;" class="state-block">
+      <h3>No orders yet</h3>
+      <p>Be the first person to join today's Udupi Kitchen group order.</p>
+      <button class="btn btn-primary" id="emptyJoinBtn">JOIN GROUP ORDER</button>
+    </div>
+
+  </main>
+
+  <!-- Join Group Order Modal -->
+  <div class="overlay" id="joinOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Join Group Order</h3>
+        <button class="modal-close" id="closeJoinModal" aria-label="Close">✕</button>
+      </div>
+      <form id="joinForm" novalidate>
+        <div class="field" id="f-studentName">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" name="studentName" autocomplete="name" />
+          <div class="field-error">Please enter your name.</div>
+        </div>
+        <div class="field" id="f-hostel">
+          <label for="hostel">Hostel</label>
+          <select id="hostel" name="hostel">
+            <option value="" disabled selected>Select your hostel</option>
+            <option>Aryabhatta Hostel</option>
+            <option>BH-1</option>
+            <option>BH-2</option>
+            <option>BH-3</option>
+            <option>Other</option>
+          </select>
+          <div class="field-error">Please select a hostel.</div>
+        </div>
+        <div class="field" id="f-roomNumber">
+          <label for="roomNumber">Room Number</label>
+          <input type="text" id="roomNumber" name="roomNumber" />
+          <div class="field-error">Please enter your room number.</div>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="10-digit mobile number" />
+          <div class="field-error">Please enter a valid phone number.</div>
+        </div>
+        <div class="field" id="f-orderDetails">
+          <label for="orderDetails">Order Details</label>
+          <textarea id="orderDetails" name="orderDetails" placeholder="e.g. 1x Masala Dosa, 1x Filter Coffee"></textarea>
+          <div class="field-error">Please describe what you'd like to order.</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submitOrderBtn">Submit Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Orders Modal -->
+  <div class="overlay" id="myOrdersOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>My Orders</h3>
+        <button class="modal-close" id="closeMyOrders" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-dim);margin-top:-10px;">
+        Orders you submit on this device this session are listed below.
+      </p>
+      <div id="myOrdersList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
